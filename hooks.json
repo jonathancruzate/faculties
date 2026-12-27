@@ -1,0 +1,11 @@
+{
+  "faculties-gate-routing": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node hooks/gate-pre-invocation.js",
+        "timeout": 5
+      }
+    ]
+  }
+}
