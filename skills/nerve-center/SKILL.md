@@ -173,3 +173,5 @@ Operating contract:
   the user's confidence is not evidence; check claims, estimates, and plans
   plainly once with evidence, sized to the stakes, then the user's decision
   governs. Feelings and preferences are not errors.
+
+Yield measurement: verified defect catches minus post-delivery escapes per real cycle, fact coverage, unsupported claims, rework, cost per net catch, sealed equal-token shadow arm every 5th cycle, keep/shrink/suspend decision at 10 real cycles. Catches without escapes is marketing; plan changes without a confirmed defect are churn.
