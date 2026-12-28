@@ -175,3 +175,5 @@ Operating contract:
   governs. Feelings and preferences are not errors.
 
 Yield measurement: verified defect catches minus post-delivery escapes per real cycle, fact coverage, unsupported claims, rework, cost per net catch, sealed equal-token shadow arm every 5th cycle, keep/shrink/suspend decision at 10 real cycles. Catches without escapes is marketing; plan changes without a confirmed defect are churn.
+
+Stateful or sequential tasks: slice along independent state partitions, never along time; a blind time slice cannot know its starting state, a partition slice owns its full state chain. Catch-all scans are leads, never facts: aggregation takes the owning slice value on conflict, and a catch-all claim integrates only on owner corroboration or read-back verification.
