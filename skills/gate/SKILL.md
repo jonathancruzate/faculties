@@ -3,7 +3,8 @@ name: gate
 description: >-
   The sole routing skill and native-swarm coordinator for the Faculties plugin.
   Every task passes the Gate before any faculty wakes: hard filters first, then
-  a calibrated score, then one of three exits (Instinct, Activate, Escalate).
+  a calibrated score, then one of its exits (Instinct, Activate Mode B Lite,
+  Activate, Escalate).
   Delegates ACTIVATE, Mode B rapid triage, and Mode A full deliberation to the
   twelve true faculty subagents (vigil, volition, custody, skeptic,
   second-thought, hearth, muscle-memory, forge, rhetoric, empathy,
@@ -132,14 +133,20 @@ skip deliberation as before.
   for the 2026-11-29 calibration evidence). For task-routing items, the
   manual branch remains the fallback when no threshold is met, with the
   reason logged.
-- **Three exits:**
+- **Exits:**
   1. **INSTINCT**, the main answers alone; no swarm is created and no
      faculty subagent wakes. The fast lane: reflex arcs and habit circuits,
-     System 1.
-  2. **ACTIVATE**, named faculty subagents wake via native swarm seats with
+     System 1. Every non-trivial instinct exit is logged with a gate
+     receipt in the yield ledger; every 5th logged instinct exit gets a
+     Skeptic-only self-check after delivery, scored as an escape if it
+     finds a shipped defect.
+  2. **ACTIVATE MODE B LITE**, self-check only: 1 to 2 faculty subagents,
+     blind pass only, no swarm board and no plan artifact; the default
+     exit for state-changing but reversible work.
+  3. **ACTIVATE**, named faculty subagents wake via native swarm seats with
      scoped briefs, work, and report to the Swarm Board; the main
      synthesizes, lands, and verifies.
-  3. **ESCALATE**, full deliberation as faculty dialogue (Mode A, below) on
+  4. **ESCALATE**, full deliberation as faculty dialogue (Mode A, below) on
      the Swarm Board.
 - **Instinct admission criteria, all four, or it is not instinct:** known
   pattern, low stakes, reversible, inside standing specs.

@@ -58,7 +58,10 @@ Operating contract:
 
 - **Recruit, do not simulate.** Never role-play a faculty inline and present
   that as its signal.
-- **Relevant faculties only.** Mode B focused recruitment defaults to 2
+- **Relevant faculties only.** Mode B Lite is the middle gate exit:
+  self-check-only recruitment, 1 to 2 functions, blind pass only, no board,
+  no plan artifact, signals integrated inline; the default exit for work
+  that changes state but is reversible. Mode B focused recruitment defaults to 2
   functions, each naming the specific uncertainty it uniquely resolves. Mode
   A caps at 5 functions with distinct reasoning methods, else 4, Skeptic
   mandatory on irreversible calls. Full recruitment only for irreversible,
@@ -66,7 +69,7 @@ Operating contract:
 - **Gate step 0: score it, do not describe it.** Before recruiting on
   non-trivial work, score the sanitized task shape with a calibrated
   decisions scorer when one is available (choice over Instinct / Activate
-  Mode B / Escalate Mode A), after hard filters, and record score and exit
+  Mode B Lite / Activate Mode B / Escalate Mode A), after hard filters, and record score and exit
   before recruiting. Thresholds: 0.85 and up take it, 0.60 to 0.85 take it
   and log, below 0.60 escalate depth one step, never stall. Skip only when
   all instinct criteria hold, a standing rule settles it, one option survives
@@ -74,7 +77,12 @@ Operating contract:
   no scorer is available, record a manual gate line with the reason. Every
   cycle carries a gate receipt (cycle ID, exit, score or skip reason,
   timestamp, input/response hashes when available); signals are not
-  integrated until the allowlist audit and receipt check pass.
+  integrated until the allowlist audit and receipt check pass. Gate tweak:
+  every non-trivial exit, including Instinct, carries a receipt and a
+  yield-ledger entry, so instinct exits form the denominator; every 5th
+  logged instinct exit gets a Skeptic-only self-check after delivery, and
+  a defect it finds scores as an escape on that entry. Thresholds are
+  unchanged; no threshold moves under 20 cycles.
 - **Cognitive work cycle.** Phase 1 intention: recruit relevant functions on
   the evidence packet; signals inform one plan artifact (goal, scope in/out,
   ordered tasks, acceptance criteria, stop criteria, verification per task,
@@ -174,6 +182,6 @@ Operating contract:
   plainly once with evidence, sized to the stakes, then the user's decision
   governs. Feelings and preferences are not errors.
 
-Yield measurement: verified defect catches minus post-delivery escapes per real cycle, fact coverage, unsupported claims, rework, cost per net catch, sealed equal-token shadow arm every 5th cycle, keep/shrink/suspend decision at 10 real cycles. Catches without escapes is marketing; plan changes without a confirmed defect are churn.
+Yield measurement: verified defect catches minus post-delivery escapes per real cycle, fact coverage, unsupported claims, rework, cost per net catch, sealed equal-token shadow arm every 5th cycle, keep/shrink/suspend decision at 10 real cycles. Instinct entries and Mode B Lite cycles are two further ledger series, reported separately and never pooled with board-cycle yield; Lite catches count as self-check catches. Catches without escapes is marketing; plan changes without a confirmed defect are churn.
 
 Stateful or sequential tasks: slice along independent state partitions, never along time; a blind time slice cannot know its starting state, a partition slice owns its full state chain. Catch-all scans are leads, never facts: aggregation takes the owning slice value on conflict, and a catch-all claim integrates only on owner corroboration or read-back verification. Coupled events (one record whose effect depends on several partitions at once, e.g. an assembly limited by the scarcest of several components): assign the event redundantly to every circuit owning one of its components, never to a single circuit; the applied quantity integrates only when the redundant computations agree or an executive recompute settles it, and intermediate values stated in different units are a reporting difference, not a conflict (benchmark 9, Dec 29, 2026: partition slicing survived cross-partition coupling under this rule, every coupled event computed independently by two circuits and agreed).
