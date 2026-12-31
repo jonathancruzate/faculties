@@ -82,7 +82,10 @@ faculties/
 |   |-- gate/              # gate step 0, thresholds, exits, receipt
 |   `-- <faculty>/         # twelve pinned faculty skills: method,
 |                          # tooling, research references per function
-`-- agents/                # twelve faculty subagent definitions
+|-- agents/                # twelve faculty subagent definitions
+`-- faculties-lite/        # Lite edition: one self-contained skill
+    |-- SKILL.md           # contract, gate, and all twelve specs
+    `-- subagents/         # twelve pinned files, <faculty>/subagent.md
 ```
 
 Each circuit is pinned to its faculty skill and reads it before signaling.
@@ -114,6 +117,27 @@ operating contract; `skills/gate/SKILL.md` is gate step 0; each
 harness that can spawn subagents with a brief and audit their tool calls can
 run the same architecture: recruit circuits, blind packets, board passes,
 executive-center execution, signal integration, ledger.
+
+## Faculties Lite (for agents without configurable subagents)
+
+Some runtimes do not let you configure specialized subagents directly:
+a subagent is a generic spawn that takes a task brief, with no agent-type
+parameter and no registry to register one in (Muse is one example). The
+full plugin cannot be installed there, because there is nothing to
+register the twelve agents with.
+
+For those runtimes this repo carries **Faculties Lite** in
+[`faculties-lite/`](faculties-lite/): the same architecture as a single
+self-contained skill. One `SKILL.md` carries the operating contract, the
+gate, and every faculty's five-part spec; each faculty's pinned method
+lives at `faculties-lite/subagents/<faculty>/subagent.md`. Recruitment
+works through the brief: the activation packet names the faculty's
+pinned file and carries its spec, and the circuit reads the file before
+signaling. No hook, no agent definitions, no separate gate skill; the
+board is a per-cycle directory of plain files.
+
+Install: copy the `faculties-lite/` folder into your agent's skills
+directory as one skill. Nothing else in this repository is needed.
 
 ## Evidence base
 
